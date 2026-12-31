@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Abdelrahman Waer · Artificial Intelligence Science student</title>
+<meta name="description" content="Abdelrahman Waer studies artificial intelligence at Alamein International University and builds the software around it: an A* and uniform cost routing service running in a live power bank network, and the clients that use it." />
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#08090c; --surface:#0d0f14; --surface-2:#12151b; --line:#1e222b; --line-2:#2a2f3a;
+    --text:#f2f4f8; --muted:#98a0ae; --dim:#6b7482;
+    --accent:#38bdf8; --accent-hi:#5fc9ff; --on-accent:#04121c; --accent-soft:rgba(56,189,248,.12); --accent-line:rgba(56,189,248,.34);
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,"Cascadia Mono",monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#f8f8fb; --surface:#ffffff; --surface-2:#f2f2f7; --line:#e5e6ee; --line-2:#d5d7e2;
+    --text:#0f1117; --muted:#5a6271; --dim:#8b91a0;
+    --accent:#0b76a8; --accent-hi:#095f87; --on-accent:#ffffff; --accent-soft:rgba(11,118,168,.09); --accent-line:rgba(11,118,168,.3);
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 36px}
+  .mono{font-family:var(--mono)}
+
+  /* header */
+  header.site{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .bar{max-width:1160px;margin:0 auto;padding:0 36px;height:60px;display:flex;align-items:center;gap:24px}
+  .id{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:-.005em}
+  .id b{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:700 10px/1 var(--mono);letter-spacing:.04em;background:var(--accent);color:var(--on-accent)}
+  nav.top{margin-left:auto;display:flex;gap:26px;font-size:13.5px}
+  nav.top a{color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+  nav.top a:hover,nav.top a.on{color:var(--text);border-color:var(--accent)}
+  .tt{width:32px;height:32px;border-radius:8px;border:1px solid var(--line-2);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:12px;transition:border-color .2s}
+  .tt:hover{border-color:var(--accent)}
+
+  /* hero */
+  .hero{padding:96px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:56px;align-items:end}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font:500 11px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0 0 26px}
+  .kicker i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1{font-size:clamp(2.9rem,6vw,4.9rem);line-height:.98;letter-spacing:-.035em;margin:0 0 20px;font-weight:650}
+  h1 .accent{color:var(--accent)}
+  .role{font-size:clamp(1rem,1.35vw,1.18rem);color:var(--text);margin:0 0 14px;font-weight:500;letter-spacing:-.008em}
+  .lead{max-width:54ch;color:var(--muted);font-size:16.5px;margin:0 0 30px}
+  .row{display:flex;flex-wrap:wrap;gap:10px}
+  .b{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:9px;text-decoration:none;font-size:14px;font-weight:550;border:1px solid var(--line-2);color:var(--text);transition:transform .16s ease,border-color .2s,background .2s}
+  .b:hover{transform:translateY(-1px);border-color:var(--accent-line)}
+  .b.solid{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+  .b.solid:hover{background:var(--accent-hi);border-color:var(--accent-hi);color:var(--on-accent)}
+
+  /* hero visual */
+  .viz{margin:0;padding:12px 12px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .viz canvas{display:block;width:100%;height:auto;border-radius:5px}
+  .viz figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font:500 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .viz figcaption b{color:var(--accent);font-weight:600}
+
+  /* facts */
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none;margin:56px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+  .facts li{font-size:14px;line-height:1.5}
+  .facts span{display:block;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+
+  /* sections */
+  section{padding:72px 0}
+  .shead{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+  .snum{font:500 11px/1 var(--mono);color:var(--accent);letter-spacing:.12em}
+  .stitle{font-size:12.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:600}
+  .srule{flex:1;height:1px;background:var(--line)}
+
+  /* work */
+  .card{display:grid;grid-template-columns:1.02fr .98fr;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:20px;transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s}
+  .card:hover{transform:translateY(-3px);border-color:var(--accent-line)}
+  .shot{position:relative;background:var(--surface-2);min-height:290px;overflow:hidden}
+  .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .shot img{transform:scale(1.025)}
+  .badge{position:absolute;top:13px;left:13px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;
+    font:600 9.5px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;background:rgba(8,9,12,.78);color:#e8f7ff;border:1px solid var(--accent-line);backdrop-filter:blur(4px)}
+  .badge i{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .cbody{padding:28px 30px 26px;display:flex;flex-direction:column}
+  .cmeta{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .cbody h3{margin:10px 0 11px;font-size:23px;letter-spacing:-.022em;font-weight:620}
+  .cbody p{margin:0 0 11px;color:var(--muted);font-size:14.8px;line-height:1.62}
+  .cbody p b{color:var(--text);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px;padding:0;list-style:none}
+  .chips li{font:500 10.5px/1 var(--mono);color:var(--muted);border:1px solid var(--line-2);padding:5px 8px;border-radius:5px}
+  .clinks{margin-top:auto;display:flex;gap:18px;font-size:13px}
+  .clinks a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--accent-line);padding-bottom:1px}
+
+  /* focus */
+  .focus{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .f{background:var(--surface);padding:26px 28px}
+  .f h3{margin:0 0 8px;font-size:16.5px;letter-spacing:-.012em;font-weight:600}
+  .f p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.62}
+  .f .k{display:block;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+  .srow{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+  .srow h3{margin:0;font:600 10.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .srow p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+
+  /* background */
+  .bgitem{display:grid;grid-template-columns:190px 1fr;gap:30px;padding:20px 0;border-top:1px solid var(--line)}
+  .bgitem time{font:500 11.5px/1.6 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--dim);padding-top:2px}
+  .bgitem h3{margin:0 0 4px;font-size:16.5px;letter-spacing:-.012em;font-weight:600}
+  .bgitem .org{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+  .bgitem p{margin:0;color:var(--muted);font-size:14.5px;max-width:64ch}
+
+  /* contact */
+  .cbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:44px 40px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+  .cbox h2{margin:0 0 10px;font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:-.03em;line-height:1.12;max-width:24ch}
+  .cbox p{margin:0;color:var(--muted);font-size:15px;max-width:50ch}
+  .cbox .row{justify-content:flex-end}
+  footer{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:34px 0 48px;color:var(--dim);font:400 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+
+  .rv{opacity:0;transform:translateY(8px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media(max-width:940px){
+    .hero-grid{grid-template-columns:1fr;gap:38px;align-items:start}
+    .viz{max-width:340px}
+  }
+  @media(max-width:820px){
+    .wrap,.bar{padding:0 20px}
+    nav.top{display:none}
+    .hero{padding:56px 0 40px}
+    .card{grid-template-columns:1fr}
+    .shot{min-height:0;aspect-ratio:16/9.4}
+    .focus,.skills{grid-template-columns:1fr}
+    .facts{grid-template-columns:1fr;gap:18px;margin-top:40px}
+    .bgitem{grid-template-columns:1fr;gap:6px}
+    .cbox{grid-template-columns:1fr;padding:32px 24px}
+    .cbox .row{justify-content:flex-start}
+    section{padding:54px 0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <div class="id"><b>AW</b><span>Abdelrahman Waer</span></div>
+    <nav class="top">
+      <a href="#work">Work</a><a href="#focus">Focus</a><a href="#skills">Skills</a><a href="#background">Background</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="tt" id="toggle" aria-label="Switch colour theme">◐</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker"><i></i>Alexandria, Egypt · open to AI internships</p>
+        <h1>Abdelrahman<br><span class="accent">Waer</span></h1>
+        <p class="role">Artificial Intelligence Science student · software engineer</p>
+        <p class="lead">I study artificial intelligence and build the software around it: search algorithms answering requests in a live product, and the platform and clients that carry the results to people.</p>
+        <div class="row">
+          <a class="b solid" href="mailto:abdelrahmanwaer75@gmail.com">Email me</a>
+          <a class="b" href="https://github.com/abdelrahmanwaer75-alt" target="_blank" rel="noopener">GitHub</a>
+          <a class="b" href="https://www.linkedin.com/in/abdelrahmanwaer75/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <figure class="viz">
+        <canvas id="search" width="624" height="360" aria-label="A finished A* search over a grid with obstacles, showing the expanded nodes and the path it settles on"></canvas>
+        <figcaption><span>A* · 26 × 15 grid</span><b>path found</b></figcaption>
+      </figure>
+    </div>
+
+    <ul class="facts">
+      <li><span>Studying</span>BSc Artificial Intelligence Science, 2024 – 2028</li>
+      <li><span>Shipping</span>PowerBank Stations, live in three cities</li>
+      <li><span>Working with</span>A*, uniform cost search, Python</li>
+    </ul>
+  </section>
+
+  <section id="work">
+    <div class="shead"><span class="snum">01</span><h2 class="stitle">Selected work</h2><span class="srule"></span></div>
+
+    <article class="card rv">
+      <div class="shot"><span class="badge"><i></i>Live</span><img src="powerpanks-v2.jpg" alt="The PowerBank Stations site showing a station map and rental options" loading="lazy"></div>
+      <div class="cbody">
+        <span class="cmeta">2026 · Full stack</span>
+        <h3>PowerBank Stations</h3>
+        <p>A power bank rental network across Cairo, Giza and Alexandria: find a station on a map, reserve a unit, rent it by the hour, return it anywhere in the network.</p>
+        <p><b>The routing service is mine:</b> A* and uniform cost search over street graphs of the three cities, written in Python and answering the API.</p>
+        <ul class="chips"><li>Java 21</li><li>Spring Boot</li><li>Python</li><li>React</li><li>MySQL</li></ul>
+        <div class="clinks"><a href="https://www.powerpanks.store" target="_blank" rel="noopener">Live site</a><a href="https://github.com/abdelrahmanwaer75-alt/FinalPowerBankStations" target="_blank" rel="noopener">Source code</a></div>
+      </div>
+    </article>
+
+    <article class="card rv">
+      <div class="shot"><span class="badge">Academic</span><img src="smart-scanner.jpg" alt="Smart Scanner AI onboarding screen" loading="lazy"></div>
+      <div class="cbody">
+        <span class="cmeta">2026 · Team project, NTI</span>
+        <h3>Smart Scanner AI</h3>
+        <p>A document scanner that turns phone photos into clean, readable PDFs: edges found, perspective corrected, text pulled out, pages exported.</p>
+        <p>I built the <b>Flutter client with one teammate</b>. The detection, the enhancement filters and the OCR model were the rest of the team's work.</p>
+        <ul class="chips"><li>Flutter</li><li>Dart</li><li>FastAPI</li><li>OCR</li></ul>
+        <div class="clinks"><a href="https://github.com/abdelrahmanwaer75-alt/smart_scanner" target="_blank" rel="noopener">Source code</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section id="focus">
+    <div class="shead"><span class="snum">02</span><h2 class="stitle">Focus</h2><span class="srule"></span></div>
+    <div class="focus">
+      <div class="f rv"><span class="k">Search algorithms</span><h3>Pathfinding over real graphs</h3><p>A* and uniform cost search over street networks, with the heuristics and cost models that keep a route usable at city scale.</p></div>
+      <div class="f rv"><span class="k">Computer vision</span><h3>Image processing</h3><p>Coursework in the degree: filtering, edge detection and perspective correction, and what a clean scan of a page actually requires.</p></div>
+      <div class="f rv"><span class="k">OCR</span><h3>Text out of images</h3><p>The client side of an OCR pipeline: handing an image to a service, getting text back, and handling latency and failure along the way.</p></div>
+      <div class="f rv"><span class="k">Backend systems</span><h3>Services the algorithms live in</h3><p>Java and Spring Boot over MySQL with JWT auth, plus Python services where the algorithms actually run.</p></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="shead"><span class="snum">03</span><h2 class="stitle">Skills</h2><span class="srule"></span></div>
+    <div class="skills">
+      <div class="srow"><h3>AI and algorithms</h3><p>A*, uniform cost search, graph search, heaps, hash tables, image processing and computer vision coursework, OCR pipelines.</p></div>
+      <div class="srow"><h3>Backend</h3><p>Java, Spring Boot, MySQL, JWT authentication, Python, FastAPI, REST design.</p></div>
+      <div class="srow"><h3>Mobile</h3><p>Flutter, Dart, Material Design, responsive layouts, REST clients, local storage.</p></div>
+      <div class="srow"><h3>Web and tools</h3><p>React, JavaScript, HTML, CSS, Git and GitHub, object oriented design.</p></div>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="shead"><span class="snum">04</span><h2 class="stitle">Background</h2><span class="srule"></span></div>
+    <div class="bgitem rv"><time>2024 – 2028</time><div><h3>BSc Artificial Intelligence Science</h3><p class="org">Alamein International University, Egypt</p><p>Coursework includes data structures, algorithms, software architecture and image processing.</p></div></div>
+    <div class="bgitem rv"><time>May 2026 – now</time><div><h3>Mobile App Developer, trainee</h3><p class="org">NTI · National Telecommunication Institute</p><p>A Flutter programme; the final project was Smart Scanner AI, where I built the Flutter app with one teammate.</p></div></div>
+    <div class="bgitem rv"><time>Summer 2026</time><div><h3>Java training · 240 hours</h3><p class="org">ITI · Information Technology Institute</p><p>Object oriented programming in C++, core Java, database programming, I/O and network programming, JavaFX, and an end-to-end capstone project.</p></div></div>
+  </section>
+
+  <section id="contact">
+    <div class="shead"><span class="snum">05</span><h2 class="stitle">Contact</h2><span class="srule"></span></div>
+    <div class="cbox rv">
+      <div>
+        <h2>Looking for an AI or software engineering internship.</h2>
+        <p>Third year AI student who ships. Email is the fastest way to reach me, and I answer every message.</p>
+      </div>
+      <div class="row">
+        <a class="b solid" href="mailto:abdelrahmanwaer75@gmail.com">abdelrahmanwaer75@gmail.com</a>
+        <a class="b" href="https://github.com/abdelrahmanwaer75-alt" target="_blank" rel="noopener">github.com/abdelrahmanwaer75-alt</a>
+      </div>
+    </div>
+    <footer><span>Abdelrahman Waer · Alexandria, Egypt</span><span>One HTML file, no framework</span></footer>
+  </section>
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root = document.documentElement;
+
+  /* theme */
+  var tt = document.getElementById('toggle');
+  try { var saved = localStorage.getItem('aw-theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  tt.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('aw-theme', next); } catch(e){}
+    palette();
+    paintViz();
+  });
+
+  /* reveal */
+  var rvs = [].slice.call(document.querySelectorAll('.rv'));
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'-6% 0px -8% 0px', threshold:.04});
+    rvs.forEach(function(el, i){ el.style.transitionDelay = (Math.min(i,4)*45)+'ms'; io.observe(el); });
+  } else {
+    rvs.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* nav active state */
+  var links = [].slice.call(document.querySelectorAll('nav.top a'));
+  if ('IntersectionObserver' in window) {
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){
+          links.forEach(function(l){ l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id); });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    ['work','focus','skills','background','contact'].forEach(function(id){
+      var el = document.getElementById(id); if (el) navIo.observe(el);
+    });
+  }
+
+  /* ---------- hero: one A* search, drawn once, then still ---------- */
+  var cv = document.getElementById('search'), ctx = cv.getContext('2d');
+  var COLS = 26, ROWS = 15, seed = 20260507;
+
+  function rand(){
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  }
+  function idx(x,y){ return y*COLS + x; }
+  function cellXY(i){ return [i % COLS, Math.floor(i / COLS)]; }
+
+  function build(){
+    var walls = new Uint8Array(COLS*ROWS), i;
+    for (i=0;i<walls.length;i++) walls[i] = rand() < 0.24 ? 1 : 0;
+    var start = idx(1, Math.floor(ROWS/2));
+    var goal = idx(COLS-2, Math.floor(ROWS/2));
+    /* carve a winding corridor so a route always exists */
+    var x = 1, y = Math.floor(ROWS/2);
+    walls[idx(x,y)] = 0;
+    while (x < COLS-2){
+      x += 1;
+      if (rand() < 0.42){
+        y = Math.max(1, Math.min(ROWS-2, y + (rand() < 0.5 ? -1 : 1)));
+      }
+      walls[idx(x,y)] = 0;
+      if (rand() < 0.3){
+        var wy = Math.max(1, Math.min(ROWS-2, y + (rand() < 0.5 ? -1 : 1)));
+        walls[idx(x,wy)] = 0;
+      }
+    }
+    walls[start] = 0; walls[goal] = 0;
+
+    /* A* to completion */
+    var open = [{i:start, g:0, f:0}], best = {}, came = {}, seen = {}, order = [], path = [], cur = null;
+    best[start] = 0;
+    function h(i){ var p = cellXY(i), q = cellXY(goal); return Math.abs(p[0]-q[0]) + Math.abs(p[1]-q[1]); }
+    while (open.length){
+      var bi = 0, j;
+      for (j=1;j<open.length;j++) if (open[j].f < open[bi].f) bi = j;
+      cur = open.splice(bi,1)[0];
+      if (cur.i === goal) break;
+      if (seen[cur.i]) continue;
+      seen[cur.i] = 1; order.push(cur.i);
+      var p = cellXY(cur.i), nb = [];
+      if (p[0] > 0) nb.push(idx(p[0]-1,p[1]));
+      if (p[0] < COLS-1) nb.push(idx(p[0]+1,p[1]));
+      if (p[1] > 0) nb.push(idx(p[0],p[1]-1));
+      if (p[1] < ROWS-1) nb.push(idx(p[0],p[1]+1));
+      for (j=0;j<nb.length;j++){
+        var ni = nb[j];
+        if (walls[ni] || seen[ni]) continue;
+        var ng = cur.g + 1;
+        if (best[ni] === undefined || ng < best[ni]){
+          best[ni] = ng; came[ni] = cur.i;
+          open.push({i:ni, g:ng, f:ng + h(ni)});
+        }
+      }
+    }
+    if (cur && cur.i === goal){
+      var n = goal;
+      while (n !== undefined){ path.unshift(n); n = came[n]; }
+    }
+    return {walls:walls, order:order, path:path, start:start, goal:goal};
+  }
+  var scene = build();
+
+  function cssVar(name){ return getComputedStyle(root).getPropertyValue(name).trim(); }
+
+  function paintViz(){
+    var rect = cv.getBoundingClientRect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = Math.max(1, Math.round(rect.width));
+    var H = Math.round(W * 360 / 624);
+    cv.style.height = H + 'px';
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+
+    var cell = Math.min((W - 6) / COLS, (H - 6) / ROWS);
+    var ox = (W - cell*COLS) / 2, oy = (H - cell*ROWS) / 2;
+    var wallCol = cssVar('--wall'), softCol = cssVar('--soft'), pathCol = cssVar('--accent'), ringCol = cssVar('--fg');
+    var i, p;
+
+    for (i=0;i<scene.walls.length;i++){
+      if (!scene.walls[i]) continue;
+      p = cellXY(i);
+      ctx.fillStyle = wallCol;
+      ctx.fillRect(ox + p[0]*cell + 1, oy + p[1]*cell + 1, cell - 2, cell - 2);
+    }
+    for (i=0;i<scene.order.length;i++){
+      p = cellXY(scene.order[i]);
+      ctx.fillStyle = softCol;
+      ctx.fillRect(ox + p[0]*cell + 1, oy + p[1]*cell + 1, cell - 2, cell - 2);
+    }
+    if (scene.path.length > 1){
+      ctx.strokeStyle = pathCol;
+      ctx.lineWidth = Math.max(1.8, cell * 0.2);
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (i=0;i<scene.path.length;i++){
+        p = cellXY(scene.path[i]);
+        var cx = ox + p[0]*cell + cell/2, cy = oy + p[1]*cell + cell/2;
+        if (i === 0) ctx.moveTo(cx,cy); else ctx.lineTo(cx,cy);
+      }
+      ctx.stroke();
+    }
+    [scene.start, scene.goal].forEach(function(node, k){
+      var q = cellXY(node);
+      var cx = ox + q[0]*cell + cell/2, cy = oy + q[1]*cell + cell/2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.max(2.5, cell*0.24), 0, 6.2832);
+      ctx.strokeStyle = k === 0 ? ringCol : pathCol;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    });
+  }
+
+  function palette(){
+    var light = root.getAttribute('data-theme') === 'light';
+    root.style.setProperty('--wall', light ? '#e9e8f1' : '#181d25');
+    root.style.setProperty('--soft', light ? 'rgba(11,118,168,.2)' : 'rgba(56,189,248,.26)');
+    root.style.setProperty('--fg', light ? '#0f1117' : '#f2f4f8');
+  }
+  palette();
+  paintViz();
+  window.addEventListener('resize', paintViz);
+})();
+</script>
+</body>
+</html>
